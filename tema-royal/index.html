@@ -1,350 +1,191 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding of Reza &amp; Nadia</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #111d30;
-      --navy-2: #1a2d49;
-      --rose: #e6b8a8;
-      --rose-deep: #c48877;
-      --cream: #f8f4f2;
-      --muted: #b9c4d4;
-      --border: rgba(230, 184, 168, 0.28);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: #090f19;
-      color: var(--cream);
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .phone {
-      width: 100%;
-      max-width: 430px;
-      background: var(--navy);
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
-    }
-    .petal-layer {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      max-width: 430px;
-      margin: 0 auto;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 60;
-    }
-    .petal {
-      position: absolute;
-      top: -110px;
-      will-change: transform;
-      animation: petalDrift var(--dur, 12s) linear var(--delay, 0s) infinite;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
-    }
-    .petal.far { opacity: 0.42; transform: scale(0.72); filter: blur(0.7px); }
-    .petal.mid { opacity: 0.86; transform: scale(1); }
-    .petal.near { opacity: 0.95; transform: scale(1.24); filter: blur(1.1px); }
-    @keyframes petalDrift {
-      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
-      30% { transform: translate3d(var(--drift, 32px), 28vh, 0) rotate(75deg); }
-      65% { transform: translate3d(calc(var(--drift, 32px) * -0.5), 68vh, 0) rotate(190deg); }
-      100% { transform: translate3d(calc(var(--drift, 32px) * 0.4), 114vh, 0) rotate(310deg); }
-    }
-
-    #cover {
-      position: fixed;
-      inset: 0;
-      margin: 0 auto;
-      width: 100%;
-      max-width: 430px;
-      height: 100vh;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(230, 184, 168, 0.22), transparent 55%),
-        linear-gradient(180deg, #1b304f 0%, #0d1626 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 100;
-      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
-    }
-    #cover.hide { transform: translateY(-100%); opacity: 0; pointer-events: none; }
-    .frame {
-      width: 100%;
-      max-width: 344px;
-      background: rgba(17, 29, 48, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1.5px solid var(--rose);
-      border-radius: 24px;
-      padding: 52px 24px 38px;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 0 36px rgba(230, 184, 168, 0.22);
-    }
-    .frame::after {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(230, 184, 168, 0.32);
-      border-radius: 17px;
-      pointer-events: none;
-    }
-    .kicker { font-size: 10.5px; letter-spacing: 3.2px; text-transform: uppercase; color: var(--rose); font-weight: 600; }
-    .script { font-family: 'Great Vibes', cursive; font-size: 54px; line-height: 1.05; margin: 8px 0; color: #fff; }
-    .guest {
-      margin: 20px 0 22px;
-      padding: 14px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-    }
-    .guest strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 23px; color: var(--rose); margin-top: 4px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 28px; border-radius: 999px; border: none; cursor: pointer;
-      background: linear-gradient(135deg, #f0c9bc, #c98d7c);
-      color: #0e1726; font-size: 13px; font-weight: 700; text-decoration: none;
-      box-shadow: 0 10px 24px rgba(230, 184, 168, 0.22);
-    }
-    .btn-ghost { background: transparent; color: var(--rose); border: 1.5px solid var(--rose); box-shadow: none; padding: 10px 20px; }
-
-    section { padding: 56px 22px; text-align: center; border-bottom: 1px solid rgba(230, 184, 168, 0.12); position: relative; z-index: 10; }
-    h2.title { font-family: 'Great Vibes', cursive; font-size: 42px; color: var(--rose); margin-bottom: 10px; }
-    .card {
-      background: var(--navy-2);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 20px;
-      margin-top: 16px;
-    }
-    .couple-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #fff; }
-    .timeline { display: grid; gap: 12px; margin-top: 16px; text-align: left; }
-    .slot { background: #101c2e; border-left: 3px solid var(--rose); border-radius: 14px; padding: 14px 16px; }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
-    .cd { background: #0e1828; border: 1px solid var(--border); border-radius: 16px; padding: 14px 6px; }
-    .cd span { display: block; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--rose); }
-    .cd small { font-size: 10px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-    .gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; margin-top: 16px; }
-    .shot {
-      min-height: 150px; border-radius: 18px; padding: 14px; color: #fff;
-      display: flex; align-items: flex-end; font-size: 12px; font-weight: 600;
-      background: linear-gradient(160deg, rgba(230, 184, 168, 0.28), rgba(10, 17, 30, 0.9));
-      border: 1px solid var(--border);
-    }
-    .shot.tall { grid-row: span 2; min-height: 310px; }
-    .form { display: grid; gap: 10px; margin-top: 14px; text-align: left; }
-    input, select, textarea {
-      width: 100%; padding: 12px 14px; border-radius: 14px;
-      border: 1px solid var(--border); background: #101c2e; font-family: inherit; font-size: 13px; color: var(--cream);
-    }
-    .wishes { margin-top: 14px; display: grid; gap: 8px; text-align: left; }
-    .wish { background: #101c2e; border: 1px solid rgba(230, 184, 168, 0.16); padding: 11px 13px; border-radius: 14px; font-size: 12.5px; }
-    .fab {
-      position: fixed; right: 18px; width: 44px; height: 44px; border-radius: 50%;
-      border: 2px solid #fff; background: var(--rose); color: #0e1726;
-      display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 120; font-weight: 700;
-    }
-    #m-btn { bottom: 20px; } #s-btn { bottom: 74px; }
-    footer { background: #0a1220; color: var(--muted); padding: 40px 22px; text-align: center; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Undangan Pernikahan Reza &amp; Nadia</title>
+<meta property="og:title" content="Undangan Pernikahan Reza &amp; Nadia">
+<meta property="og:description" content="Anda diundang. Buka untuk melihat jadwal dan lokasi acara.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090f19;color:#f8f4f2;font:14px/1.6 'Plus Jakarta Sans',sans-serif}
+main{max-width:430px;margin:auto;background:#111d30;overflow:hidden}
+section{padding:54px 22px;text-align:center;background:linear-gradient(90deg,transparent,#e6b8a866,transparent) bottom/100% 1px no-repeat}
+.kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e6b8a8;font-weight:600}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2}
+h1{font-size:56px;margin:10px 0}
+h2{font-size:42px;color:#e6b8a8;margin-bottom:8px}
+.serif{font-family:'Cormorant Garamond',serif;font-size:21px}
+.card{background:#1a2d49;border:1px solid #e6b8a844;border-radius:22px;padding:24px 18px;margin-top:16px}
+.btn{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:99px;border:0;background:linear-gradient(135deg,#f0c9bc,#c98d7c);color:#0e1726;font:600 13px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer}
+#cover{position:fixed;inset:0;max-width:430px;margin:auto;z-index:10;display:flex;align-items:center;justify-content:center;padding:26px;background:linear-gradient(#1b304f,#0d1626);text-align:center;transition:transform .9s,visibility .9s}
+#cover.hide{transform:translateY(-100%);visibility:hidden}
+.frame{width:100%;border:1px solid #e6b8a8;outline:1px solid #e6b8a855;outline-offset:8px;border-radius:200px 200px 24px 24px;padding:78px 20px 36px}
+#guest{display:block;font:600 25px 'Cormorant Garamond',serif;color:#e6b8a8}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.count div{background:#0e1828;border:1px solid #e6b8a844;border-radius:14px;padding:12px 4px;font-size:11px}
+.count b{display:block;font:600 28px 'Cormorant Garamond',serif;color:#e6b8a8}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.shot{aspect-ratio:3/4;border-radius:18px;border:1px solid #e6b8a844;background:linear-gradient(160deg,#e6b8a844,#0a111e);overflow:hidden}
+.shot:first-child{grid-column:span 2;aspect-ratio:4/3;border-radius:160px 160px 18px 18px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+input,select,textarea{width:100%;margin-bottom:10px;padding:12px 14px;border-radius:14px;border:1px solid #e6b8a844;background:#101c2e;color:#f8f4f2;font:inherit}
+.fab{position:fixed;right:16px;z-index:9;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#e6b8a8;color:#0e1726;cursor:pointer;display:none}
+.petal{position:fixed;top:-30px;width:15px;height:20px;border-radius:80% 10%;background:linear-gradient(135deg,#f7d6cb,#c98776);opacity:.75;pointer-events:none;z-index:11;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(70px,112vh) rotate(400deg)}}
+.reveal{opacity:0;transform:translateY(28px);transition:.9s}
+.reveal.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
-  <audio id="bg-music" loop preload="auto"><source src="musik.mp3" type="audio/mpeg"></audio>
-  <button id="s-btn" class="fab" onclick="toggleScroll()">⏸</button>
-  <button id="m-btn" class="fab" onclick="toggleMusic()">♪</button>
+<audio id="audio" loop src="musik.mp3"></audio>
+<button class="fab" id="sbtn" style="bottom:70px" aria-label="Geser otomatis">⇵</button>
+<button class="fab" id="mbtn" style="bottom:18px" aria-label="Musik">♪</button>
 
-  <div class="phone">
-    <div id="cover">
-      <div class="frame">
-        <p class="kicker">Royal Rose Edition</p>
-        <h1 class="script">Reza &amp; Nadia</h1>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--muted);">26 . 06 . 2027</p>
-        <div class="guest">
-          <span style="font-size:11px;color:var(--muted);">Kepada Yth.</span>
-          <strong id="guest-name">Tamu Undangan</strong>
-        </div>
-        <button class="btn" onclick="openInvite()">Buka Undangan</button>
-      </div>
-    </div>
+<div id="cover"><div class="frame">
+  <p class="kicker">Undangan Pernikahan</p>
+  <h1>Reza &amp; Nadia</h1>
+  <p class="serif">26 . 06 . 2027</p>
+  <p style="margin-top:22px">Kepada Yth.<strong id="guest">Tamu Undangan</strong></p>
+  <button class="btn" id="open">Buka Undangan</button>
+</div></div>
 
-    <section>
-      <p class="kicker">Forever &amp; Always</p>
-      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;margin-top:8px;">
-        "Dua perjalanan yang dipersatukan dalam janji suci dan keanggunan malam."
-      </p>
-    </section>
-
-    <section>
-      <p class="kicker">Mempelai</p>
-      <h2 class="title">Reza &amp; Nadia</h2>
-      <div class="card">
-        <p class="couple-name">Reza Mahendra, S.H.</p>
-        <p style="font-size:12.5px;color:var(--muted);margin:4px 0 14px;">Putra Bpk. Lukman &amp; Ibu Astuti</p>
-        <p class="script" style="font-size:32px;color:var(--rose);">&amp;</p>
-        <p class="couple-name" style="margin-top:10px;">Nadia Safira, S.Ak.</p>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Putri Bpk. Ridwan &amp; Ibu Yanti</p>
-      </div>
-    </section>
-
-    <section>
-      <p class="kicker">Save The Date</p>
-      <h2 class="title">Hitung Mundur</h2>
-      <div class="countdown">
-        <div class="cd"><span id="d">00</span><small>Hari</small></div>
-        <div class="cd"><span id="h">00</span><small>Jam</small></div>
-        <div class="cd"><span id="m">00</span><small>Menit</small></div>
-        <div class="cd"><span id="s">00</span><small>Detik</small></div>
-      </div>
-    </section>
-
-    <section>
-      <p class="kicker">Rangkaian Acara</p>
-      <h2 class="title">Sabtu, 26 Juni 2027</h2>
-      <div class="card">
-        <div class="timeline">
-          <div class="slot"><strong>13.00 WITA · Akad Nikah</strong><br><span style="font-size:12.5px;color:var(--muted);">Ruang Safir, Swiss-Belhotel, Palu</span></div>
-          <div class="slot"><strong>15.30 – 18.00 WITA · Royal Reception</strong><br><span style="font-size:12.5px;color:var(--muted);">Grand Ballroom, Swiss-Belhotel, Palu</span></div>
-        </div>
-        <a href="https://maps.google.com" target="_blank" class="btn" style="margin-top:16px;">Buka Google Maps</a>
-      </div>
-    </section>
-
-    <section>
-      <p class="kicker">Prewedding</p>
-      <h2 class="title">Galeri Momen</h2>
-      <div class="gallery">
-        <div class="shot tall">Evening Velvet</div>
-        <div class="shot">Rose Gold Aura</div>
-        <div class="shot">First Dance</div>
-      </div>
-    </section>
-
-    <section>
-      <p class="kicker">Amplop Digital</p>
-      <h2 class="title">Tanda Kasih</h2>
-      <div class="card">
-        <p class="kicker">BANK BCA</p>
-        <p id="rek" style="font-size:22px;font-weight:700;letter-spacing:1.5px;color:#fff;margin:8px 0 4px;">5566778899</p>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">a.n. Reza Mahendra</p>
-        <button class="btn btn-ghost" onclick="copyRek(this)">Salin Rekening</button>
-      </div>
-    </section>
-
-    <section>
-      <p class="kicker">RSVP &amp; Ucapan</p>
-      <h2 class="title">Kirim Doa</h2>
-      <div class="card">
-        <form class="form" onsubmit="sendWish(event)">
-          <input id="wn" placeholder="Nama Anda" required />
-          <select id="ws"><option>InsyaAllah Hadir</option><option>Masih Menyesuaikan</option><option>Berhalangan Hadir</option></select>
-          <textarea id="wm" rows="3" placeholder="Ucapan &amp; doa untuk mempelai..." required></textarea>
-          <button class="btn" type="submit">Simpan &amp; Konfirmasi WA</button>
-        </form>
-        <div class="wishes" id="wishes">
-          <div class="wish"><strong>Bayu &amp; Citra:</strong> Selamat menempuh hidup baru, semoga selalu harmonis.</div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <p class="script" style="font-size:40px;color:var(--rose);">Reza &amp; Nadia</p>
-      <p style="font-size:12px;">Sampai jumpa di hari bahagia kami.</p>
-    </footer>
+<main>
+<section>
+  <p class="kicker">Dengan penuh syukur</p>
+  <p class="serif" style="margin-top:12px">Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.</p>
+</section>
+<section class="reveal">
+  <p class="kicker">Mempelai</p>
+  <div class="card">
+    <h2>Reza Mahendra</h2><p>Putra Bpk. Lukman &amp; Ibu Astuti</p>
+    <h2 style="margin-top:14px">&amp;</h2>
+    <h2>Nadia Safira</h2><p>Putri Bpk. Ridwan &amp; Ibu Yanti</p>
   </div>
+</section>
+<section class="reveal">
+  <p class="kicker">Menuju hari bahagia</p>
+  <div class="count"><div><b id="d">0</b>Hari</div><div><b id="h">0</b>Jam</div><div><b id="m">0</b>Menit</div><div><b id="s">0</b>Detik</div></div>
+</section>
+<section class="reveal">
+  <p class="kicker">Rangkaian Acara</p>
+  <h2>Sabtu, 26 Juni 2027</h2>
+  <div class="card"><p class="serif">Akad Nikah</p><p>13.00 WITA<br>Nama Gedung, Alamat Acara</p></div>
+  <div class="card"><p class="serif">Resepsi</p><p>15.30 – 18.00 WITA<br>Nama Gedung, Alamat Acara</p></div>
+  <a class="btn" id="maps" target="_blank" rel="noopener">Lihat Lokasi</a>
+</section>
+<section class="reveal">
+  <p class="kicker">Galeri</p><h2>Momen Kami</h2>
+  <div class="gallery">
+    <div class="shot"><img src="foto1.jpg" alt="Foto mempelai 1" onerror="this.remove()"></div>
+    <div class="shot"><img src="foto2.jpg" alt="Foto mempelai 2" onerror="this.remove()"></div>
+    <div class="shot"><img src="foto3.jpg" alt="Foto mempelai 3" onerror="this.remove()"></div>
+  </div>
+</section>
+<section class="reveal">
+  <p class="kicker">Amplop Digital</p><h2>Tanda Kasih</h2>
+  <div class="card">
+    <p class="kicker">Nama Bank</p>
+    <p id="rek" style="font-size:22px;font-weight:600;margin:6px 0">0000000000</p>
+    <p>a.n. Nama Pemilik Rekening</p>
+    <button class="btn" id="copy">Salin Rekening</button>
+  </div>
+</section>
+<section class="reveal">
+  <p class="kicker">Konfirmasi Kehadiran</p><h2>Kirim Doa</h2>
+  <form class="card" id="rsvp">
+    <input id="nama" placeholder="Nama Anda" aria-label="Nama Anda" required>
+    <select id="hadir" aria-label="Kehadiran"><option>InsyaAllah hadir</option><option>Belum pasti</option><option>Berhalangan hadir</option></select>
+    <textarea id="pesan" rows="3" placeholder="Ucapan dan doa" aria-label="Ucapan dan doa" required></textarea>
+    <button class="btn">Kirim lewat WhatsApp</button>
+  </form>
+</section>
+<section>
+  <h2>Reza &amp; Nadia</h2>
+  <p>Merupakan kebahagiaan bagi kami atas kehadiran dan doa restu Anda.</p>
+  <p style="margin-top:28px;font-size:12px">Contoh undangan. Semua data hanya contoh.</p>
+  <a class="btn" href="https://wa.me/6285824976499?text=Halo%2C%20saya%20mau%20pesan%20Tema%2005%20(Royal%20Navy%20Rose%20Gold)." target="_blank" rel="noopener">Pesan Tema Ini</a>
+  <p><a href="../index.html" style="color:#e6b8a8;display:inline-block;margin-top:14px">Lihat tema lain</a></p>
+</section>
+</main>
 
-  <script>
-    const to = new URLSearchParams(location.search).get('to');
-    if (to) { document.getElementById('guest-name').textContent = to; document.getElementById('wn').value = to; }
+<script>
+// GANTI DI SINI untuk tiap pesanan
+const WA_PENGANTIN = '6285824976499';
+const TANGGAL = '2027-06-26T13:00:00+08:00';
+const LOKASI = 'Nama Gedung, Alamat Acara';
 
-    // Kelopak mawar berlekuk tengah (SVG gradasi rose gold)
-    const petalSVG = (c1, c2, id) => `
-      <svg width="42" height="54" viewBox="0 0 42 54" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="${id}" x1="6" y1="2" x2="36" y2="52" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="${c1}"/>
-            <stop offset="100%" stop-color="${c2}"/>
-          </linearGradient>
-        </defs>
-        <path d="M21 8C15 1 4 4 3 17C2 31 12 45 21 52C30 45 40 31 39 17C38 4 27 1 21 8Z" fill="url(#${id})"/>
-        <path d="M21 10C18 23 18 37 21 50" stroke="rgba(255,244,240,0.45)" stroke-width="1.1" stroke-linecap="round"/>
-      </svg>`;
-    const pLayer = document.getElementById('petal-layer');
-    const pPalette = [
-      ['#f7d6cb', '#c98776', 'mid'],
-      ['#e5b3a4', '#9e6253', 'far'],
-      ['#ffe6de', '#d69c8b', 'near']
-    ];
-    for (let i = 0; i < 13; i++) {
-      const [c1, c2, depth] = pPalette[i % pPalette.length];
-      const el = document.createElement('div');
-      el.className = `petal ${depth}`;
-      el.style.left = `${(i * 8.2 + (i % 2) * 4) % 95}%`;
-      el.style.setProperty('--dur', `${10.5 + (i % 4) * 2.4}s`);
-      el.style.setProperty('--delay', `${-(i * 1.35)}s`);
-      el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (24 + (i % 3) * 10)}px`);
-      el.innerHTML = petalSVG(c1, c2, `pg${i}`);
-      pLayer.appendChild(el);
-    }
+const $ = id => document.getElementById(id);
+const tamu = new URLSearchParams(location.search).get('to');
+if (tamu) { $('guest').textContent = tamu; $('nama').value = tamu; }
+$('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(LOKASI);
 
-    const audio = document.getElementById('bg-music'), mBtn = document.getElementById('m-btn'), sBtn = document.getElementById('s-btn');
-    let actx = null, timer = null, fb = false, playing = false, autoT = null, auto = false;
-    const chord = [220, 329.63, 440, 554.37, 440, 329.63];
-    function fallbackAudio() {
-      if (fb) return; fb = true;
-      actx = actx || new (AudioContext || webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      let idx = 0;
-      const tick = () => {
-        if (!playing || !fb) return;
-        const osc = actx.createOscillator(), g = actx.createGain();
-        osc.type = 'sine'; osc.frequency.value = chord[idx++ % chord.length];
-        g.gain.setValueAtTime(0.0001, actx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.03, actx.currentTime + 0.2);
-        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.5);
-        osc.connect(g); g.connect(actx.destination); osc.start(); osc.stop(actx.currentTime + 1.55);
-      };
-      tick(); timer = setInterval(tick, 980);
-    }
-    function startMusic() { playing = true; mBtn.textContent = '♪'; audio.play().catch(fallbackAudio); }
-    function stopMusic() { playing = false; audio.pause(); clearInterval(timer); fb = false; mBtn.textContent = '✕'; }
-    function toggleMusic() { playing ? stopMusic() : startMusic(); }
-    function startScroll() { if (auto) return; auto = true; sBtn.textContent = '⏸'; autoT = setInterval(() => { scrollBy(0, 1); if (innerHeight + scrollY >= document.body.offsetHeight - 2) stopScroll(); }, 28); }
-    function stopScroll() { auto = false; clearInterval(autoT); sBtn.textContent = '⇵'; }
-    function toggleScroll() { auto ? stopScroll() : startScroll(); }
-    addEventListener('wheel', stopScroll, { passive: true });
-    addEventListener('touchstart', stopScroll, { passive: true });
-    function openInvite() { document.getElementById('cover').classList.add('hide'); mBtn.style.display = 'flex'; sBtn.style.display = 'flex'; startMusic(); setTimeout(startScroll, 1000); }
+for (let i = 0; i < 12; i++) {
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.animationDuration = 8 + Math.random() * 7 + 's';
+  p.style.animationDelay = -Math.random() * 14 + 's';
+  document.body.appendChild(p);
+}
 
-    const target = new Date('Jun 26, 2027 13:00:00').getTime();
-    setInterval(() => {
-      const diff = target - Date.now(); if (diff <= 0) return;
-      d.textContent = String(Math.floor(diff / 864e5)).padStart(2, '0');
-      h.textContent = String(Math.floor(diff % 864e5 / 36e5)).padStart(2, '0');
-      m.textContent = String(Math.floor(diff % 36e5 / 6e4)).padStart(2, '0');
-      s.textContent = String(Math.floor(diff % 6e4 / 1e3)).padStart(2, '0');
-    }, 1000);
-    function copyRek(btn) { navigator.clipboard.writeText(rek.textContent).then(() => { btn.textContent = 'Tersalin!'; setTimeout(() => btn.textContent = 'Salin Rekening', 2000); }); }
-    function sendWish(e) {
-      e.preventDefault();
-      const n = wn.value.trim(), st = ws.value, msg = wm.value.trim();
-      const box = document.createElement('div'); box.className = 'wish';
-      box.innerHTML = `<strong>${n} (${st}):</strong> ${msg}`;
-      wishes.prepend(box);
-      open(`https://wa.me/6285824976499?text=${encodeURIComponent(`Halo Reza & Nadia, saya ${n} (${st}). ${msg}`)}`, '_blank');
-      e.target.reset();
-    }
-  </script>
+const io = new IntersectionObserver(list => list.forEach(x => x.isIntersecting && x.target.classList.add('show')));
+document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+
+function hitung() {
+  const t = Math.max(0, new Date(TANGGAL) - Date.now()) / 1000;
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = Math.floor(t / 3600 % 24);
+  $('m').textContent = Math.floor(t / 60 % 60);
+  $('s').textContent = Math.floor(t % 60);
+}
+hitung(); setInterval(hitung, 1000);
+
+// Musik: pakai musik.mp3, kalau tidak ada pakai denting sederhana
+let playing = false, ac, timer, n = 0;
+function denting() {
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.frequency.value = [392, 494, 587, 740, 587, 494, 330, 392][n++ % 8];
+  g.gain.setValueAtTime(.08, t);
+  g.gain.exponentialRampToValueAtTime(.001, t + 1.4);
+  o.connect(g); g.connect(ac.destination); o.start(); o.stop(t + 1.5);
+}
+function musik(on) {
+  playing = on; clearInterval(timer); $('mbtn').textContent = on ? '♪' : '✕';
+  if (!on) return $('audio').pause();
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+  $('audio').play().catch(() => { if (playing) { clearInterval(timer); timer = setInterval(denting, 600); } });
+}
+$('mbtn').onclick = () => musik(!playing);
+
+let geser;
+function stop() { clearInterval(geser); geser = null; }
+function mulai() {
+  stop();
+  geser = setInterval(() => { scrollBy(0, 1); if (innerHeight + scrollY >= document.body.scrollHeight - 2) stop(); }, 30);
+}
+$('sbtn').onclick = () => geser ? stop() : mulai();
+['touchstart', 'wheel', 'mousedown'].forEach(ev => addEventListener(ev, e => { if (e.target !== $('sbtn')) stop(); }, { passive: true }));
+
+$('open').onclick = () => {
+  scrollTo(0, 0);
+  $('cover').classList.add('hide');
+  $('mbtn').style.display = $('sbtn').style.display = 'block';
+  musik(true);
+  setTimeout(mulai, 1200);
+};
+
+$('copy').onclick = () => navigator.clipboard.writeText($('rek').textContent)
+  .then(() => $('copy').textContent = 'Tersalin!')
+  .catch(() => $('copy').textContent = 'Salin manual, ya');
+
+$('rsvp').onsubmit = e => {
+  e.preventDefault();
+  const teks = `Halo, saya ${$('nama').value} (${$('hadir').value}). ${$('pesan').value}`;
+  window.open(`https://wa.me/${WA_PENGANTIN}?text=${encodeURIComponent(teks)}`, '_blank');
+};
+</script>
 </body>
 </html>

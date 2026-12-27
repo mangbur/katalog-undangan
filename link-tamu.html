@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pembuat Link Tamu</title>
+<style>
+body{max-width:560px;margin:auto;padding:20px;font:15px/1.6 sans-serif;background:#f7f3ed;color:#2b211a}
+input,textarea,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0 14px;border-radius:10px;border:1px solid #cbb;font:inherit}
+button{background:#3a2a1f;color:#fff;cursor:pointer}
+ul{padding:0}
+li{background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:8px;list-style:none;word-break:break-all}
+a{margin-right:14px;color:#8a5d30;font-weight:700}
+</style>
+</head>
+<body>
+<h2>Pembuat Link Tamu</h2>
+<label>Link undangan
+  <input id="u" value="https://contohtema-undangan.netlify.app/tema-royal/index.html">
+</label>
+<label>Nama tamu (satu nama per baris)
+  <textarea id="t" rows="8" placeholder="Budi dan Sari&#10;Keluarga Pak Ahmad"></textarea>
+</label>
+<button id="b">Buat link</button>
+<ul id="h"></ul>
+
+<script>
+document.getElementById('b').onclick = function () {
+  var list = document.getElementById('h');
+  list.textContent = '';
+  var base = document.getElementById('u').value.trim().split('?')[0];
+  document.getElementById('t').value.split('\n')
+    .map(function (n) { return n.trim(); })
+    .filter(Boolean)
+    .forEach(function (n) {
+      var link = base + '?to=' + encodeURIComponent(n);
+      var li = document.createElement('li');
+      li.textContent = n + ': ' + link;
+      li.appendChild(document.createElement('br'));
+
+      var wa = document.createElement('a');
+      wa.textContent = 'Kirim WhatsApp';
+      wa.target = '_blank';
+      wa.href = 'https://wa.me/?text=' + encodeURIComponent('Kepada Yth. ' + n + ', kami mengundang Anda ke acara kami: ' + link);
+
+      var salin = document.createElement('a');
+      salin.textContent = 'Salin';
+      salin.href = '#';
+      salin.onclick = function (e) {
+        e.preventDefault();
+        navigator.clipboard.writeText(link).then(function () { salin.textContent = 'Tersalin'; });
+      };
+
+      li.appendChild(wa);
+      li.appendChild(salin);
+      list.appendChild(li);
+    });
+};
+</script>
+</body>
+</html>
