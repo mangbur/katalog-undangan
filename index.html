@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Undangan Digital Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --surface: #ffffff;
+      --ink: #2b211a;
+      --muted: #6c5b4d;
+      --accent: #a67c52;
+      --dark: #3a2a1f;
+      --border: #e5d9ca;
+      --shadow: 0 18px 42px rgba(43, 33, 26, 0.09);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: radial-gradient(circle at top right, rgba(166, 124, 82, 0.18), transparent 45%), #fbf8f4;
+      border-bottom: 1px solid var(--border);
+      padding: 72px 20px 58px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      background: #efe5d8;
+      color: var(--dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+    header p { max-width: 600px; margin: 0 auto 28px; font-size: 15px; color: var(--muted); }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 26px; border-radius: 50px; font-size: 13.5px; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: none; transition: 0.25s ease;
+    }
+    .btn-primary { background: var(--dark); color: #fff; box-shadow: 0 10px 24px rgba(58, 42, 31, 0.22); }
+    .btn-secondary { background: transparent; color: var(--dark); border: 1.5px solid var(--dark); }
+    .btn:hover { transform: translateY(-2px); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 58px 20px; }
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .section-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--dark); margin-bottom: 6px; }
+    .section-head p { font-size: 14.5px; color: var(--muted); }
+
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .filter-btn {
+      padding: 8px 20px; border-radius: 50px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-family: inherit;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: 0.3s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .mockup-stage { height: 268px; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .stage-elegan { background: linear-gradient(145deg, #f3e9dc, #e5d4be); }
+    .stage-islami { background: linear-gradient(145deg, #e4ede5, #cfdfd1); }
+    .stage-mewah { background: linear-gradient(145deg, #25221d, #11100e); }
+    .stage-botanical { background: linear-gradient(145deg, #f3e6dd, #e5cfc3); }
+    .stage-royal { background: linear-gradient(145deg, #1f3556, #0f1b2e); }
+
+    .phone-mini {
+      width: 148px; height: 222px; border-radius: 24px; padding: 16px 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; border: 4px solid #2b221c; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    }
+    .p-elegan { background: #fffdf9; color: #3d2c1e; }
+    .p-islami { background: #f4f7f4; color: #384d3d; border-color: #384d3d; }
+    .p-mewah { background: #0e0d0b; color: #f7e39c; border-color: #d4af37; }
+    .p-botanical { background: #f9f3ee; color: #7d3f2d; border-color: #7d3f2d; }
+    .p-royal { background: #111d30; color: #e6b8a8; border-color: #e6b8a8; }
+    .phone-mini .tiny { font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.78; margin-bottom: 6px; }
+    .phone-mini .names { font-family: 'Great Vibes', cursive; font-size: 25px; line-height: 1.1; margin-bottom: 8px; }
+    .phone-mini .pill { font-size: 8px; padding: 5px 12px; border-radius: 20px; margin-top: 10px; font-weight: 600; }
+    .p-elegan .pill { background: #3d2c1e; color: #fff; }
+    .p-islami .pill { background: #384d3d; color: #fff; }
+    .p-mewah .pill { background: #d4af37; color: #111; }
+    .p-botanical .pill { background: #7d3f2d; color: #fff; }
+    .p-royal .pill { background: #e6b8a8; color: #111d30; }
+
+    .card-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .card-body h3 { font-size: 20px; color: var(--dark); margin-bottom: 8px; }
+    .card-body p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; flex: 1; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card-actions .btn { padding: 10px 14px; font-size: 12.5px; border-radius: 12px; }
+
+    .pricing-section { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .price-card { background: var(--bg); border: 1px solid var(--border); border-radius: 22px; padding: 32px 26px; }
+    .price-card.featured { background: var(--dark); color: #fff; border-color: var(--dark); transform: scale(1.02); }
+    .price { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; margin: 10px 0 18px; }
+    .price-card ul { list-style: none; margin-bottom: 24px; font-size: 13.5px; }
+    .price-card li { padding: 6px 0; border-bottom: 1px dashed rgba(110, 93, 79, 0.25); }
+    .price-card.featured li { border-bottom-color: rgba(255, 255, 255, 0.16); }
+    .price-card .btn { width: 100%; }
+    .price-card.featured .btn { background: #fff; color: var(--dark); }
+
+    footer { text-align: center; padding: 40px 20px; font-size: 13px; color: var(--muted); }
+    @media (max-width: 640px) { .price-card.featured { transform: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">Katalog Undangan Digital</span>
+    <h1>5 Tema Premium Dengan<br>Ornamen &amp; Efek Berbeda</h1>
+    <p>Daun berurat 3 kedalaman, kelopak mawar berlekuk, bintang &amp; bulan sabit, serpihan berlian emas, galeri momen, serta RSVP &amp; buku ucapan ke WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#katalog" class="btn btn-primary">Lihat Pilihan Tema</a>
+      <a href="#paket" class="btn btn-secondary">Daftar Harga</a>
+    </div>
+  </header>
+
+  <main id="katalog" class="container">
+    <div class="section-head">
+      <h2>Pilihan Tema</h2>
+      <p>Klik <strong>Lihat Demo</strong> untuk membuka undangan dengan parameter nama tamu (<code>?to=...</code>).</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterTema('all', this)">Semua Tema</button>
+      <button class="filter-btn" onclick="filterTema('elegan', this)">Gold Foil Leaves</button>
+      <button class="filter-btn" onclick="filterTema('islami', this)">Crescent &amp; Stars</button>
+      <button class="filter-btn" onclick="filterTema('mewah', this)">Diamond Shards</button>
+      <button class="filter-btn" onclick="filterTema('botanical', this)">Monstera &amp; Eucalyptus</button>
+      <button class="filter-btn" onclick="filterTema('royal', this)">Layered Rose Petals</button>
+    </div>
+
+    <div class="grid">
+      <article class="card" data-category="elegan">
+        <div class="mockup-stage stage-elegan">
+          <div class="phone-mini p-elegan"><span class="tiny">Gold Foil</span><span class="names">Raka &amp; Nisa</span><span style="font-size:9px;opacity:.7;">20 . 02 . 2027</span><span class="pill">Buka Undangan</span></div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Tema 01 · Gold Foil</span>
+          <h3>Classic Elegant</h3>
+          <p>Daun emas berurat halus, galeri momen, akad &amp; resepsi, salin rekening, dan RSVP WA.</p>
+          <div class="card-actions">
+            <a href="tema-elegan/index.html?to=Budi+Santoso" class="btn btn-primary">Lihat Demo</a>
+            <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20mau%20pesan%20Tema%2001%20(Classic%20Elegant)." target="_blank" class="btn btn-secondary">Pesan Tema</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="islami">
+        <div class="mockup-stage stage-islami">
+          <div class="phone-mini p-islami"><span class="tiny">Crescent</span><span class="names">Fajar &amp; Aulia</span><span style="font-size:9px;opacity:.7;">14 . 03 . 2027</span><span class="pill">Buka Undangan</span></div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Tema 02 · Crescent &amp; Stars</span>
+          <h3>Islami Sage Green</h3>
+          <p>Bulan sabit, bintang 8-sudut, lentera lembut, dan tata letak walimatul ursy yang khidmat.</p>
+          <div class="card-actions">
+            <a href="tema-islami/index.html?to=Budi+Santoso" class="btn btn-primary">Lihat Demo</a>
+            <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20mau%20pesan%20Tema%2002%20(Islami%20Sage%20Green)." target="_blank" class="btn btn-secondary">Pesan Tema</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="mewah">
+        <div class="mockup-stage stage-mewah">
+          <div class="phone-mini p-mewah"><span class="tiny">Diamonds</span><span class="names">Dimas &amp; Clara</span><span style="font-size:9px;opacity:.8;">03 . 04 . 2027</span><span class="pill">Buka Undangan</span></div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Tema 03 · Diamond Shards</span>
+          <h3>Luxury Dark Gold</h3>
+          <p>Potongan berlian &amp; kilau *sheen* di latar hitam mewah untuk resepsi malam.</p>
+          <div class="card-actions">
+            <a href="tema-mewah/index.html?to=Budi+Santoso" class="btn btn-primary">Lihat Demo</a>
+            <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20mau%20pesan%20Tema%2003%20(Luxury%20Dark%20Gold)." target="_blank" class="btn btn-secondary">Pesan Tema</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="botanical">
+        <div class="mockup-stage stage-botanical">
+          <div class="phone-mini p-botanical"><span class="tiny">Botanical</span><span class="names">Bayu &amp; Citra</span><span style="font-size:9px;opacity:.75;">15 . 05 . 2027</span><span class="pill">Buka Undangan</span></div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Tema 04 · Real Leaves</span>
+          <h3>Botanical Terracotta</h3>
+          <p>Daun berurat 3 kedalaman yang jatuh berayun pelan untuk konsep garden wedding.</p>
+          <div class="card-actions">
+            <a href="tema-botanical/index.html?to=Budi+Santoso" class="btn btn-primary">Lihat Demo</a>
+            <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20mau%20pesan%20Tema%2004%20(Botanical%20Terracotta)." target="_blank" class="btn btn-secondary">Pesan Tema</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="royal">
+        <div class="mockup-stage stage-royal">
+          <div class="phone-mini p-royal"><span class="tiny">Rose Petals</span><span class="names">Reza &amp; Nadia</span><span style="font-size:9px;opacity:.8;">26 . 06 . 2027</span><span class="pill">Buka Undangan</span></div>
+        </div>
+        <div class="card-body">
+          <span class="tag">Tema 05 · Rose Petals</span>
+          <h3>Royal Navy Rose Gold</h3>
+          <p>Kelopak mawar berlekuk *rose gold* jatuh berputar di bingkai biru navy elegan.</p>
+          <div class="card-actions">
+            <a href="tema-royal/index.html?to=Budi+Santoso" class="btn btn-primary">Lihat Demo</a>
+            <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20mau%20pesan%20Tema%2005%20(Royal%20Navy%20Rose%20Gold)." target="_blank" class="btn btn-secondary">Pesan Tema</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <section id="paket" class="pricing-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Pilihan Paket Harga</h2>
+        <p>Sekali bayar, proses cepat, siap kirim ke tamu.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Paket Hemat</h3>
+          <div class="price">Rp75rb</div>
+          <ul>
+            <li>1 tema + efek ornamen</li>
+            <li>Nama tamu tanpa batas</li>
+            <li>Hitung mundur &amp; Maps</li>
+            <li>Masa aktif 3 bulan</li>
+          </ul>
+          <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20tertarik%20Paket%20Hemat%20(Rp75rb)." target="_blank" class="btn btn-secondary">Pilih Paket</a>
+        </div>
+        <div class="price-card featured">
+          <h3>Paket Standar</h3>
+          <div class="price">Rp100rb</div>
+          <ul>
+            <li>Semua fitur Paket Hemat</li>
+            <li>Galeri Momen &amp; Amplop Digital</li>
+            <li>Musik &amp; Auto-Scroll</li>
+            <li>Revisi maks. 2x · 6 bulan</li>
+          </ul>
+          <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20tertarik%20Paket%20Standar%20(Rp100rb)." target="_blank" class="btn">Pesan Sekarang</a>
+        </div>
+        <div class="price-card">
+          <h3>Paket Lengkap</h3>
+          <div class="price">Rp150rb</div>
+          <ul>
+            <li>Semua fitur Paket Standar</li>
+            <li>Buku Ucapan &amp; RSVP WA</li>
+            <li>Custom warna &amp; lagu</li>
+            <li>Prioritas 1x24 jam · 1 tahun</li>
+          </ul>
+          <a href="https://wa.me/6285824976499?text=Halo%2C%20saya%20tertarik%20Paket%20Lengkap%20(Rp150rb)." target="_blank" class="btn btn-secondary">Pilih Paket</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Katalog Undangan Digital · WA 0858-2497-6499</p>
+  </footer>
+
+  <script>
+    function filterTema(key, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = (key === 'all' || card.dataset.category === key) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Raka &amp; Nisa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --soft: #f1e6d6;
+      --card: rgba(255, 253, 249, 0.94);
+      --dark: #3d2c1e;
+      --mid: #6b4e37;
+      --gold: #b58d52;
+      --border: rgba(181, 141, 82, 0.3);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #1f1711;
+      color: var(--dark);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .phone {
+      width: 100%;
+      max-width: 430px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+    .foil-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 60;
+    }
+    .foil-leaf {
+      position: absolute;
+      top: -115px;
+      will-change: transform;
+      animation: foilDrift var(--dur, 11.5s) linear var(--delay, 0s) infinite;
+      filter: drop-shadow(0 8px 12px rgba(74, 50, 22, 0.2));
+    }
+    .foil-leaf.far { opacity: 0.42; transform: scale(0.72); filter: blur(0.6px); }
+    .foil-leaf.mid { opacity: 0.88; transform: scale(1); }
+    .foil-leaf.near { opacity: 0.96; transform: scale(1.24); filter: blur(1.1px); }
+    @keyframes foilDrift {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+      30% { transform: translate3d(var(--drift, 24px), 26vh, 0) rotate(68deg); }
+      65% { transform: translate3d(calc(var(--drift, 24px) * -0.6), 66vh, 0) rotate(185deg); }
+      100% { transform: translate3d(calc(var(--drift, 24px) * 0.35), 114vh, 0) rotate(320deg); }
+    }
+
+    #cover {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 252, 246, 0.92), transparent 58%),
+        linear-gradient(175deg, #fbf6ef 0%, #e7d6be 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+    #cover.hide { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+    .arch {
+      width: 100%;
+      max-width: 344px;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--gold);
+      border-radius: 220px 220px 28px 28px;
+      padding: 58px 24px 38px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 22px 50px rgba(61, 44, 30, 0.14);
+    }
+    .arch::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(181, 141, 82, 0.32);
+      border-radius: 210px 210px 20px 20px;
+      pointer-events: none;
+    }
+    .kicker { font-size: 10.5px; letter-spacing: 3.2px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .script { font-family: 'Great Vibes', cursive; font-size: 54px; line-height: 1.05; margin: 8px 0; color: var(--dark); }
+    .guest {
+      margin: 20px 0 22px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+    }
+    .guest strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 23px; margin-top: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 28px; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #4b3626, #2d1f15);
+      color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+      box-shadow: 0 10px 24px rgba(45, 31, 21, 0.24);
+    }
+    .btn-ghost { background: transparent; color: var(--dark); border: 1.5px solid var(--dark); box-shadow: none; padding: 10px 20px; }
+
+    section { padding: 56px 22px; text-align: center; position: relative; z-index: 10; }
+    .soft { background: var(--soft); }
+    h2.title { font-family: 'Great Vibes', cursive; font-size: 42px; margin-bottom: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin-top: 16px;
+      box-shadow: 0 12px 30px rgba(61, 44, 30, 0.06);
+    }
+    .couple-name { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; }
+    .timeline { display: grid; gap: 12px; margin-top: 16px; text-align: left; }
+    .slot { background: var(--bg); border-left: 3px solid var(--gold); border-radius: 14px; padding: 14px 16px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px; }
+    .cd { background: var(--dark); color: #fff; border-radius: 16px; padding: 14px 6px; }
+    .cd span { display: block; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: #f4dfba; }
+    .cd small { font-size: 10px; letter-spacing: 1px; opacity: 0.85; text-transform: uppercase; }
+    .gallery { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; margin-top: 16px; }
+    .shot {
+      min-height: 150px; border-radius: 18px; padding: 14px; color: #fff;
+      display: flex; align-items: flex-end; font-size: 12px; font-weight: 600;
+      background: linear-gradient(160deg, rgba(181, 141, 82, 0.45), rgba(45, 31, 21, 0.85));
+    }
+    .shot.tall { grid-row: span 2; min-height: 310px; }
+    .form { display: grid; gap: 10px; margin-top: 14px; text-align: left; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 13px; color: var(--dark);
+    }
+    .wishes { margin-top: 14px; display: grid; gap: 8px; text-align: left; }
+    .wish { background: var(--soft); padding: 11px 13px; border-radius: 14px; font-size: 12.5px; }
+    .fab {
+      position: fixed; right: 18px; width: 44px; height: 44px; border-radius: 50%;
+      border: 2px solid #f4dfba; background: var(--dark); color: #fff;
+      display: none; align-items: center; justify-content: center; cursor: pointer; z-index: 120;
+    }
+    #m-btn { bottom: 20px; } #s-btn { bottom: 74px; }
+    footer { background: #2d1f15; color: #efe3cf; padding: 40px 22px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="foil-layer" id="foil-layer" aria-hidden="true"></div>
+  <audio id="bg-music" loop preload="auto"><source src="musik.mp3" type="audio/mpeg"></audio>
+  <button id="s-btn" class="fab" onclick="toggleScroll()">⏸</button>
+  <button id="m-btn" class="fab" onclick="toggleMusic()">♪</button>
+
+  <div class="phone">
+    <div id="cover">
+      <div class="arch">
+        <p class="kicker">Classic Gold Foil</p>
+        <h1 class="script">Raka &amp; Nisa</h1>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--mid);">20 . 02 . 2027</p>
+        <div class="guest">
+          <span style="font-size:11px;color:var(--mid);">Kepada Yth.</span>
+          <strong id="guest-name">Tamu Undangan</strong>
+        </div>
+        <button class="btn" onclick="openInvite()">Buka Undangan</button>
+      </div>
+    </div>
+
+    <section class="soft">
+      <p class="kicker">QS. Ar-Rum : 21</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;margin-top:8px;">
+        "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu..."
+      </p>
+    </section>
+
+    <section>
+      <p class="kicker">Mempelai</p>
+      <h2 class="title">Raka &amp; Nisa</h2>
+      <div class="card">
+        <p class="couple-name">Raka Pratama, S.Kom.</p>
+        <p style="font-size:12.5px;color:var(--mid);margin:4px 0 14px;">Putra Bpk. Hendra &amp; Ibu Sari</p>
+        <p class="script" style="font-size:32px;color:var(--gold);">&amp;</p>
+        <p class="couple-name" style="margin-top:10px;">Annisa Putri Rahmawati, S.E.</p>
+        <p style="font-size:12.5px;color:var(--mid);margin-top:4px;">Putri Bpk. Budi &amp; Ibu Rina</p>
+      </div>
+    </section>
+
+    <section class="soft">
+      <p class="kicker">Save The Date</p>
+      <h2 class="title">Hitung Mundur</h2>
+      <div class="countdown">
+        <div class="cd"><span id="d">00</span><small>Hari</small></div>
+        <div class="cd"><span id="h">00</span><small>Jam</small></div>
+        <div class="cd"><span id="m">00</span><small>Menit</small></div>
+        <div class="cd"><span id="s">00</span><small>Detik</small></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Rangkaian Acara</p>
+      <h2 class="title">Sabtu, 20 Feb 2027</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="slot"><strong>08.00 WITA · Akad Nikah</strong><br><span style="font-size:12.5px;color:var(--mid);">Aula Utama, Gedung Sriti, Palu</span></div>
+          <div class="slot"><strong>11.00 – 15.00 WITA · Resepsi</strong><br><span style="font-size:12.5px;color:var(--mid);">Ballroom Sriti, Jl. Moh. Hatta, Palu</span></div>
+        </div>
+        <a href="https://maps.google.com" target="_blank" class="btn" style="margin-top:16px;">Buka Google Maps</a>
+      </div>
+    </section>
+
+    <section class="soft">
+      <p class="kicker">Prewedding</p>
+      <h2 class="title">Galeri Momen</h2>
+      <div class="gallery">
+        <div class="shot tall">Ivory Atelier</div>
+        <div class="shot">Warm Sunlight</div>
+        <div class="shot">Vows &amp; Rings</div>
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">Amplop Digital</p>
+      <h2 class="title">Tanda Kasih</h2>
+      <div class="card">
+        <p class="kicker">BANK BCA</p>
+        <p id="rek" style="font-size:22px;font-weight:700;letter-spacing:1.5px;margin:8px 0 4px;">1234567890</p>
+        <p style="font-size:12.5px;color:var(--mid);margin-bottom:14px;">a.n. Raka Pratama</p>
+        <button class="btn btn-ghost" onclick="copyRek(this)">Salin Rekening</button>
+      </div>
+    </section>
+
+    <section class="soft">
+      <p class="kicker">RSVP &amp; Ucapan</p>
+      <h2 class="title">Kirim Doa</h2>
+      <div class="card">
+        <form class="form" onsubmit="sendWish(event)">
+          <input id="wn" placeholder="Nama Anda" required />
+          <select id="ws"><option>InsyaAllah Hadir</option><option>Masih Menyesuaikan</option><option>Berhalangan Hadir</option></select>
+          <textarea id="wm" rows="3" placeholder="Ucapan &amp; doa untuk mempelai..." required></textarea>
+          <button class="btn" type="submit">Simpan &amp; Konfirmasi WA</button>
+        </form>
+        <div class="wishes" id="wishes">
+          <div class="wish"><strong>Bayu &amp; Citra:</strong> Barakallah Raka &amp; Nisa, semoga penuh keberkahan.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p class="script" style="font-size:40px;color:#f4dfba;">Raka &amp; Nisa</p>
+      <p style="font-size:12px;">Terima kasih atas doa &amp; kehadiran Anda.</p>
+    </footer>
+  </div>
+
+  <script>
+    const to = new URLSearchParams(location.search).get('to');
+    if (to) { document.getElementById('guest-name').textContent = to; document.getElementById('wn').value = to; }
+
+    // Daun emas berurat (gold foil SVG) 3 kedalaman
+    const foilSVG = (id, c1, c2) => `
+      <svg width="44" height="64" viewBox="0 0 44 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${id}" x1="4" y1="2" x2="40" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 2C35 15 41 31 37 49C34 57 28 61 22 63C16 61 10 57 7 49C3 31 9 15 22 2Z" fill="url(#${id})"/>
+        <path d="M22 7V61" stroke="#fff7e2" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M22 18L13 26M22 29L32 36M22 40L14 48M22 49L30 55" stroke="#fff7e2" stroke-width="0.95" stroke-linecap="round" opacity="0.78"/>
+      </svg>`;
+    const fLayer = document.getElementById('foil-layer');
+    const fPalette = [
+      ['#e5c386', '#9d7438', 'mid'],
+      ['#d6b479', '#87632d', 'far'],
+      ['#f6dfad', '#b88b48', 'near']
+    ];
+    for (let i = 0; i < 12; i++) {
+      const [c1, c2, depth] = fPalette[i % fPalette.length];
+      const el = document.createElement('div');
+      el.className = `foil-leaf ${depth}`;
+      el.style.left = `${(i * 8.4 + (i % 3) * 3) % 94}%`;
+      el.style.setProperty('--dur', `${10.5 + (i % 4) * 2.2}s`);
+      el.style.setProperty('--delay', `${-(i * 1.35)}s`);
+      el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 10)}px`);
+      el.innerHTML = foilSVG(`fg${i}`, c1, c2);
+      fLayer.appendChild(el);
+    }
+
+    const audio = document.getElementById('bg-music'), mBtn = document.getElementById('m-btn'), sBtn = document.getElementById('s-btn');
+    let actx = null, timer = null, fb = false, playing = false, autoT = null, auto = false;
+    const chord = [261.63, 329.63, 392, 523.25, 493.88, 392];
+    function fallbackAudio() {
+      if (fb) return; fb = true;
+      actx = actx || new (AudioContext || webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      let idx = 0;
+      const tick = () => {
+        if (!playing || !fb) return;
+        const osc = actx.createOscillator(), g = actx.createGain();
+        osc.type = 'sine'; osc.frequency.value = chord[idx++ % chord.length];
+        g.gain.setValueAtTime(0.0001, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.03, actx.currentTime + 0.2);
+        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 1.5);
+        osc.connect(g); g.connect(actx.destination); osc.start(); osc.stop(actx.currentTime + 1.55);
+      };
+      tick(); timer = setInterval(tick, 980);
+    }
+    function startMusic() { playing = true; mBtn.textContent = '♪'; audio.play().catch(fallbackAudio); }
+    function stopMusic() { playing = false; audio.pause(); clearInterval(timer); fb = false; mBtn.textContent = '✕'; }
+    function toggleMusic() { playing ? stopMusic() : startMusic(); }
+    function startScroll() { if (auto) return; auto = true; sBtn.textContent = '⏸'; autoT = setInterval(() => { scrollBy(0, 1); if (innerHeight + scrollY >= document.body.offsetHeight - 2) stopScroll(); }, 28); }
+    function stopScroll() { auto = false; clearInterval(autoT); sBtn.textContent = '⇵'; }
+    function toggleScroll() { auto ? stopScroll() : startScroll(); }
+    addEventListener('wheel', stopScroll, { passive: true });
+    addEventListener('touchstart', stopScroll, { passive: true });
+    function openInvite() { document.getElementById('cover').classList.add('hide'); mBtn.style.display = 'flex'; sBtn.style.display = 'flex'; startMusic(); setTimeout(startScroll, 1000); }
+
+    const target = new Date('Feb 20, 2027 08:00:00').getTime();
+    setInterval(() => {
+      const diff = target - Date.now(); if (diff <= 0) return;
+      d.textContent = String(Math.floor(diff / 864e5)).padStart(2, '0');
+      h.textContent = String(Math.floor(diff % 864e5 / 36e5)).padStart(2, '0');
+      m.textContent = String(Math.floor(diff % 36e5 / 6e4)).padStart(2, '0');
+      s.textContent = String(Math.floor(diff % 6e4 / 1e3)).padStart(2, '0');
+    }, 1000);
+    function copyRek(btn) { navigator.clipboard.writeText(rek.textContent).then(() => { btn.textContent = 'Tersalin!'; setTimeout(() => btn.textContent = 'Salin Rekening', 2000); }); }
+    function sendWish(e) {
+      e.preventDefault();
+      const n = wn.value.trim(), st = ws.value, msg = wm.value.trim();
+      const box = document.createElement('div'); box.className = 'wish';
+      box.innerHTML = `<strong>${n} (${st}):</strong> ${msg}`;
+      wishes.prepend(box);
+      open(`https://wa.me/6285824976499?text=${encodeURIComponent(`Halo Raka & Nisa, saya ${n} (${st}). ${msg}`)}`, '_blank');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
